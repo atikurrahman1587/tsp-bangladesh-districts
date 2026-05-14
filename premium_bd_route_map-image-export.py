@@ -23,6 +23,10 @@ PIN_HEIGHT = 78
 PIN_INNER = 38
 PIN_FONT = 16
 
+DISTRICT_LABEL_WIDTH = 130
+DISTRICT_LABEL_HEIGHT = 22
+DISTRICT_LABEL_FONT = 12
+
 DIVISION_COLORS = {
     "Dhaka": "#16a085",
     "Chittagong": "#e74c3c",
@@ -142,6 +146,47 @@ folium.PolyLine(
     opacity=0.95,
     tooltip="Route"
 ).add_to(m)
+
+
+# ---------- CENTERED DISTRICT NAME LABELS ----------
+for district, info in districts.items():
+    district_label = f"""
+    <div style="
+        width: {DISTRICT_LABEL_WIDTH}px;
+        height: {DISTRICT_LABEL_HEIGHT}px;
+        line-height: {DISTRICT_LABEL_HEIGHT}px;
+        text-align: center;
+
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        text-shadow: none;
+        outline: none;
+
+        padding: 0;
+        margin: 0;
+
+        font-size: {DISTRICT_LABEL_FONT}px;
+        font-weight: 800;
+        color: #111111;
+        white-space: nowrap;
+        font-family: Arial, sans-serif;
+
+        pointer-events: none;
+    ">
+        {district}
+    </div>
+    """
+
+    folium.Marker(
+        location=info["centroid"],
+        icon=folium.DivIcon(
+            html=district_label,
+            icon_size=(DISTRICT_LABEL_WIDTH, DISTRICT_LABEL_HEIGHT),
+            icon_anchor=(DISTRICT_LABEL_WIDTH // 2, DISTRICT_LABEL_HEIGHT // 2),
+            class_name="district-name-label"
+        )
+    ).add_to(m)
 
 
 # ---------- LARGE NUMBERED PIN MARKERS ----------
